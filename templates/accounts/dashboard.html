@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Gujarat Vidyapith{% endblock %}
+
+{% block content %}
+<div class="dashboard-card">
+    <div class="dashboard-header">
+        <h1>Welcome, {{ user.get_full_name|default:user.email|default:user.username }}</h1>
+    </div>
+    
+    <div class="dashboard-body">
+        <p>You have successfully logged in via Google.</p>
+        
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
